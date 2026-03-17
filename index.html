@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema Ninja Bruno 🥷</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥷</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- PDF-lib for PDF manipulation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <!-- PDF.js for rendering/reading -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- JSZip for file packaging -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- FileSaver -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <!-- SheetJS for Excel -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <!-- Tesseract.js for OCR -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <!-- docx for Word export -->
+  <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+</head>
+<body>
+
+<!-- ══════════ PARTÍCULAS DE FUNDO ══════════ -->
+<div class="particles" id="particles"></div>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="header">
+  <div class="header-glow"></div>
+  <div class="header-inner">
+    <div class="logo-block">
+      <div class="ninja-icon">🥷</div>
+      <div class="logo-text">
+        <h1>SISTEMA <span class="brand-word">NINJA BRUNO</span></h1>
+        <p>Gerenciamento PDF de Elite · Identidade Integrada · Funcionalidades Completas</p>
+      </div>
+    </div>
+    <div class="header-badge">
+      <span class="dot"></span>
+      <span>v4.0 ONLINE</span>
+    </div>
+  </div>
+  <div class="header-bar cyan"></div>
+  <div class="header-bar magenta thin"></div>
+</header>
+
+<!-- ══════════ MENU PRINCIPAL ══════════ -->
+<main class="main" id="app">
+  <section class="home" id="home">
+    <div class="brand-hero">
+      <div class="brand-hero-copy">
+        <span class="hero-kicker">Bruno Ninja</span>
+        <h2>O sistema que resolve sua rotina PDF com presença de marca.</h2>
+        <p>
+          A home agora combina a energia neon do sistema com os tons quentes da arte oficial:
+          preto profundo, vermelho intenso, dourado e detalhes metálicos para destacar a identidade do Bruno Ninja.
+        </p>
+        <div class="hero-pills">
+          <span>12 módulos ativos</span>
+          <span>100% no navegador</span>
+          <span>Sem upload de arquivos</span>
+        </div>
+      </div>
+
+      <div class="brand-hero-media">
+        <span class="hero-badge">Paleta integrada</span>
+        <img
+          class="brand-hero-image"
+          src="bruno-ninja.png"
+          alt="Arte Bruno Ninja"
+          onerror="this.remove()"
+        />
+        <div class="brand-hero-caption">
+          <strong>BRUNO NINJA</strong>
+          <span>O sistema que resolve</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2><span class="neon-cyan">FUNCIONALIDADES</span></h2>
+      <div class="title-line"></div>
+      <p class="section-sub">Selecione um módulo para começar</p>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <div class="card" onclick="openModule('extrator')">
+        <div class="card-top cyan"></div>
+        <div class="card-top magenta thin"></div>
+        <div class="card-body">
+          <div class="card-icon">📄</div>
+          <h3>Extrair & Renomear</h3>
+          <p>Extraia páginas e renomeie PDFs com prefixos e sequências</p>
+          <button class="btn-card cyan">▶ Abrir</button>
+        </div>
+      </div>
+
+      <div class="card" onclick="openModule('imagens')">
+        <div class="card-top purple"></div>
+        <div class="card-top cyan thin"></div>
+        <div class="card-body">
+          <div class="card-icon">🖼️</div>
+          <h3>Imagens para PDF</h3>
+          <p>Combine múltiplas imagens em um único PDF organizado</p>
+          <button class="btn-card purple">▶ Abrir</button>
+        </div>
+      </div>
+
+      <div class="card" onclick="openModule('unir')">
+        <div class="card-top green"></div>
+        <div class="card-top cyan thin"></div>
+        <div class="card-body">
+          <div class="card-icon">🔗</div>
+          <h3>Unir PDFs</h3>
+          <p>Combine múltiplos PDFs em um único arquivo final</p>
+          <button class="btn-card green">▶ Abrir</button>
+        </div>
+      </div>
+
+      <div class="card" onclick="openModule('dividir')">
+        <div class="card-top magenta"></div>
+        <div class="card-top green thin"></div>
+        <div class="card-body">
+          <div class="card-icon">✂️</div>
+          <h3>Dividir PDF</h3>
+          <p>Separe um PDF em múltiplos arquivos por intervalo de páginas</p>
+          <button class="btn-card magenta">▶ Abrir</button>
+        </div>
+      </div>
+
+      <div class="card" onclick="openModule('intercalar')">
+        <div class="card-top cyan"></div>
+        <div class="card-top purple thin"></div>
+        <div class="card-body">
+          <div class="card-icon">🔀</div>
+          <h3>Intercalar PDFs</h3>
+          <p>Intercale múltiplos PDFs alternando páginas por faixas</p>
+          <button class="btn-card cyan">▶ Abrir</button>
+        </div>
+      </div>
+
+      <div class="card" onclick="openModule('excluir')">
+        <div class="card-top red"></div>
+        <div class="card-top magenta thin"></div>
+        <div class="card-body">
+          <div class="card-icon">🗑️</div>
+          <h3>Excluir Páginas</h3>
+          <p>Remova páginas específicas ou por padrão intercalado</p>
+          <button class="btn-card red">▶ Abrir</button>
+        </div>
+      </div>
+
+      <div class="card" onclick="openModule('renomear')">
+        <div class="card-top green"></div>
+        <div class="card-top magenta thin"></div>
+        <div class="card-body">
+          <div class="card-icon">📝</div>
+          <h3>Renomear Arquivos</h3>
+          <p>Renomeie múltiplos PDFs com prefixo, sequência e sufixo</p>
+          <button class="btn-card green">▶ Abrir</button>
+        </div>
+      </div>
+
+      <div class="card" onclick="openModule('romaneios')">
+        <div class="card-top purple"></div>
+        <div class="card-top red thin"></div>
+        <div class="card-body">
+          <div class="card-icon">🚚</div>
+          <h3>Romaneios</h3>
+          <p>Gere romaneios de transporte profissionais em PDF</p>
+          <button class="btn-card purple">▶ Abrir</button>
+        </div>
+      </div>
+
+      <div class="card" onclick="openModule('proteger')">
+        <div class="card-top cyan"></div>
+        <div class="card-top green thin"></div>
+        <div class="card-body">
+          <div class="card-icon">🔒</div>
+          <h3>Proteger PDF</h3>
+          <p>Adicione senha de usuário e/ou proprietário ao PDF</p>
+          <button class="btn-card cyan">▶ Abrir</button>
+        </div>
+      </div>
+
+      <div class="card" onclick="openModule('otimizar')">
+        <div class="card-top magenta"></div>
+        <div class="card-top purple thin"></div>
+        <div class="card-body">
+          <div class="card-icon">✨</div>
+          <h3>Otimizar Scan</h3>
+          <p>Melhore a qualidade de scans: DPI, cores e contraste</p>
+          <button class="btn-card magenta">▶ Abrir</button>
+        </div>
+      </div>
+
+      <div class="card" onclick="openModule('transcrever')">
+        <div class="card-top orange"></div>
+        <div class="card-top magenta thin"></div>
+        <div class="card-body">
+          <div class="card-icon">🧠</div>
+          <h3>Transcrever Scan</h3>
+          <p>Reconheça e transcreva textos escaneados de PDFs e imagens com OCR no navegador</p>
+          <button class="btn-card orange">▶ Abrir</button>
+        </div>
+      </div>
+
+      <div class="card" onclick="openModule('carimbos')">
+        <div class="card-top orange"></div>
+        <div class="card-top cyan thin"></div>
+        <div class="card-body">
+          <div class="card-icon">🖊️</div>
+          <h3>Extrair Carimbos</h3>
+          <p>Recorte e extraia carimbos de PDFs como PNG transparente, individual ou em lote</p>
+          <button class="btn-card orange">▶ Abrir</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════ MÓDULOS ══════════ -->
+  <div id="modules"></div>
+</main>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+  <div class="footer-bar magenta"></div>
+  <div class="footer-bar cyan thick"></div>
+  <div class="footer-inner">
+    <div>
+      <span class="neon-green">Sistema Ninja Bruno v4.0 PRO</span>
+      <span class="footer-sub"> · Desenvolvido com ❤️ · Dark Mode Online</span>
+    </div>
+    <div class="footer-status">
+      <span class="dot green"></span>
+      <span>Sistema Ativo</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════ TOAST ══════════ -->
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+<script src="modules.js"></script>
+<script src="pdf-tools.js"></script>
+</body>
+</html>
